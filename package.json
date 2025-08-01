@@ -1,0 +1,47 @@
+{
+  "name": "suno-clone",
+  "version": "1.0.0",
+  "description": "Gerador de música com IA similar ao Suno",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron . --dev",
+    "build": "electron-builder",
+    "dist": "electron-builder --publish=never"
+  },
+  "keywords": [
+    "music",
+    "ai",
+    "generator",
+    "electron"
+  ],
+  "author": "Suno Clone Team",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^37.2.5",
+    "electron-builder": "^26.0.12"
+  },
+  "dependencies": {
+    "axios": "^1.11.0"
+  },
+  "build": {
+    "appId": "com.sunoclone.app",
+    "productName": "Suno Clone",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules/**/*",
+      "node_modules/axios/**/*"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "assets/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true
+    }
+  }
+}

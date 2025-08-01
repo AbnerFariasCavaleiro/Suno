@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suno Clone - Gerador de Música IA</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Suno Clone</h1>
+            <p>Crie música incrível com inteligência artificial</p>
+        </header>
+
+        <main>
+            <div class="input-section">
+                <div class="prompt-container">
+                    <label for="prompt">Descreva a música que você quer criar:</label>
+                    <textarea 
+                        id="prompt" 
+                        placeholder="Ex: Uma música pop alegre sobre verão, com guitarra e bateria animada"
+                        rows="4"
+                    ></textarea>
+                </div>
+
+                <div class="options-container">
+                    <div class="option-group">
+                        <label for="genre">Gênero:</label>
+                        <select id="genre">
+                            <option value="">Automático</option>
+                            <option value="pop">Pop</option>
+                            <option value="rock">Rock</option>
+                            <option value="jazz">Jazz</option>
+                            <option value="classical">Clássica</option>
+                            <option value="electronic">Eletrônica</option>
+                            <option value="hip-hop">Hip-Hop</option>
+                            <option value="country">Country</option>
+                            <option value="blues">Blues</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="mood">Humor:</label>
+                        <select id="mood">
+                            <option value="">Automático</option>
+                            <option value="happy">Alegre</option>
+                            <option value="sad">Triste</option>
+                            <option value="energetic">Energético</option>
+                            <option value="calm">Calmo</option>
+                            <option value="romantic">Romântico</option>
+                            <option value="mysterious">Misterioso</option>
+                        </select>
+                    </div>
+
+                    <div class="option-group">
+                        <label for="duration">Duração:</label>
+                        <select id="duration">
+                            <option value="30">30 segundos</option>
+                            <option value="60" selected>1 minuto</option>
+                            <option value="120">2 minutos</option>
+                            <option value="180">3 minutos</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="generate-btn">
+                    <span class="btn-text">Gerar Música</span>
+                    <span class="loading-spinner" style="display: none;">🎵</span>
+                </button>
+            </div>
+
+            <div class="output-section">
+                <div id="status" class="status-message"></div>
+                
+                <div id="audioPlayer" class="audio-player" style="display: none;">
+                    <h3>Sua música está pronta!</h3>
+                    <audio controls id="audioElement">
+                        Seu navegador não suporta o elemento de áudio.
+                    </audio>
+                    <div class="audio-controls">
+                        <button id="downloadBtn" class="download-btn">💾 Baixar</button>
+                        <button id="shareBtn" class="share-btn">🔗 Compartilhar</button>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Histórico de Músicas</h3>
+                    <div id="musicHistory" class="music-history">
+                        <p class="empty-history">Nenhuma música gerada ainda.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>
+
